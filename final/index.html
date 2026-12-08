@@ -167,8 +167,15 @@ td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
 .g4 .chip { position: absolute; left: 18px; bottom: 16px; font: 34px Jua, sans-serif; color: #fff; background: rgba(28,35,66,.85); border-radius: 999px; padding: 6px 22px; }
 .bake > div > .shot.main { height: 640px; }
 .learn .shot, .learn .merge { height: 420px; }
-.v3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 36px; margin-top: 110px; }
-.v3 .shot { aspect-ratio: 16/9; }
+.v3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 72px; margin-top: 190px; }
+.v3 .card { position: relative; background: #fff; border-radius: 28px; padding: 18px 18px 0; box-shadow: 0 12px 32px rgba(20,25,60,.10); }
+.dark .v3 .card { background: var(--navy2); box-shadow: 0 12px 32px rgba(0,0,0,.25); }
+.v3 .shot { aspect-ratio: 16/9; border-radius: 16px; box-shadow: none; }
+.v3 .cl { display: flex; align-items: center; gap: 16px; height: 96px; padding: 0 8px; font: 38px Jua, sans-serif; }
+.dark .v3 .cl { color: var(--cream); }
+.v3 .no { width: 50px; height: 50px; flex: none; border-radius: 50%; background: var(--orange); color: #fff; font: 28px/50px Jua, sans-serif; text-align: center; }
+.v3.seq .card:not(:last-child)::after, .v3.or .card:first-child::after { content: "→"; position: absolute; right: -56px; top: 40%; font: 44px Jua, sans-serif; color: var(--orange); }
+.v3.or .card:nth-child(2)::after { content: "또는"; position: absolute; right: -66px; top: 41%; width: 60px; text-align: center; font: 26px Jua, sans-serif; color: #ffb366; }
 .hint { position: fixed; left: 16px; bottom: 12px; color: #555b80; font: 14px Noto, sans-serif; }
 #boot { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: #0d1020 url(img/표지_팀_v2.png) center/cover; }
 #boot::before { content: ""; position: absolute; inset: 0; background: rgba(13,16,32,.82); }
@@ -216,10 +223,10 @@ td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
 <section class="slide">
   <div class="kicker">게임 소개</div>
   <h2>60일 안에 3,500만 원, 들키면 파혼</h2>
-  <div class="v3">
-    <div><div class="shot"><video class="clip" data-src="clip/living.mp4" muted loop playsinline></video></div><div class="lb">1 거실</div></div>
-    <div><div class="shot"><video class="clip" data-src="clip/sell_wow.mp4" muted loop playsinline></video></div><div class="lb">2 연습 손님</div></div>
-    <div><div class="shot"><video class="clip" data-src="clip/play_timer.mp4" muted loop playsinline></video></div><div class="lb">3 장사 120초</div></div>
+  <div class="v3 seq">
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/living.mp4" muted loop playsinline></video></div><div class="cl"><span class="no">1</span>거실</div></div>
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/sell_wow.mp4" muted loop playsinline></video></div><div class="cl"><span class="no">2</span>연습 손님</div></div>
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/play_timer.mp4" muted loop playsinline></video></div><div class="cl"><span class="no">3</span>장사 120초</div></div>
   </div>
   <div class="page">2</div>
 </section>
@@ -228,10 +235,10 @@ td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
 <section class="slide dark">
   <div class="kicker">프롤로그 1/2</div>
   <h2>거실에서 포장마차로</h2>
-  <div class="v3">
-    <div><div class="shot"><video class="clip" data-src="clip/p_calib.mp4" muted loop playsinline></video></div><div class="lb">1 눈높이 재기</div></div>
-    <div><div class="shot"><video class="clip" data-src="clip/p_guide.mp4" muted loop playsinline></video></div><div class="lb">2 조작 안내</div></div>
-    <div><div class="shot"><video class="clip" data-src="clip/p_tv.mp4" muted loop playsinline></video></div><div class="lb">3 TV 속보</div></div>
+  <div class="v3 seq">
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/p_calib.mp4" muted loop playsinline></video></div><div class="cl"><span class="no">1</span>눈높이 재기</div></div>
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/p_guide.mp4" muted loop playsinline></video></div><div class="cl"><span class="no">2</span>조작 안내</div></div>
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/p_tv.mp4" muted loop playsinline></video></div><div class="cl"><span class="no">3</span>TV 속보</div></div>
   </div>
   <div class="page">3</div>
 </section>
@@ -240,10 +247,10 @@ td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
 <section class="slide dark">
   <div class="kicker">프롤로그 2/2</div>
   <h2>거실에서 포장마차로</h2>
-  <div class="v3">
-    <div><div class="shot"><video class="clip" data-src="clip/p_phone.mp4" muted loop playsinline></video></div><div class="lb">4 잔고</div></div>
-    <div><div class="shot"><video class="clip" data-src="clip/p_rich.mp4" muted loop playsinline></video></div><div class="lb">5 20억 사장님</div></div>
-    <div><div class="shot"><video class="clip" data-src="clip/p_d60.mp4" muted loop playsinline></video></div><div class="lb">6 D-60</div></div>
+  <div class="v3 seq">
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/p_phone.mp4" muted loop playsinline></video></div><div class="cl"><span class="no">4</span>잔고</div></div>
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/p_rich.mp4" muted loop playsinline></video></div><div class="cl"><span class="no">5</span>20억 사장님</div></div>
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/p_d60.mp4" muted loop playsinline></video></div><div class="cl"><span class="no">6</span>D-60</div></div>
   </div>
   <div class="page">4</div>
 </section>
@@ -280,10 +287,10 @@ td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
 <section class="slide dark">
   <div class="kicker">핵심 경험 3 · 숨기</div>
   <h2>지은이 지나갈 때</h2>
-  <div class="v3">
-    <div><div class="shot"><video class="clip" data-src="clip/hide_warn.mp4" muted loop playsinline></video></div><div class="lb">경고</div></div>
-    <div><div class="shot"><video class="clip" data-src="clip/hide_crouch.mp4" muted loop playsinline></video></div><div class="lb">숙이기</div></div>
-    <div><div class="shot"><video class="clip" data-src="clip/hide_board.mp4" muted loop playsinline></video></div><div class="lb">메뉴판으로 가리기</div></div>
+  <div class="v3 or">
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/hide_warn.mp4" muted loop playsinline></video></div><div class="cl">경고</div></div>
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/hide_crouch.mp4" muted loop playsinline></video></div><div class="cl">숙이기</div></div>
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/hide_board.mp4" muted loop playsinline></video></div><div class="cl">메뉴판으로 가리기</div></div>
   </div>
   <div class="page">7</div>
 </section>
@@ -292,10 +299,10 @@ td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
 <section class="slide dark">
   <div class="kicker">핵심 경험 3 · 숨기</div>
   <h2>전화가 올 때</h2>
-  <div class="v3">
-    <div><div class="shot"><video class="clip" data-src="clip/phone_ear.mp4" muted loop playsinline></video></div><div class="lb">귀에 대기</div></div>
-    <div><div class="shot"><video class="clip" data-src="clip/phone_bell.mp4" muted loop playsinline></video></div><div class="lb">벨 치기</div></div>
-    <div><div class="shot"><video class="clip" data-src="clip/phone_ok.mp4" muted loop playsinline></video></div><div class="lb">안 들킴</div></div>
+  <div class="v3 seq">
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/phone_ear.mp4" muted loop playsinline></video></div><div class="cl">귀에 대기</div></div>
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/phone_bell.mp4" muted loop playsinline></video></div><div class="cl">벨 치기</div></div>
+    <div class="card"><div class="shot"><video class="clip" data-src="clip/phone_ok.mp4" muted loop playsinline></video></div><div class="cl">안 들킴</div></div>
   </div>
   <div class="page">8</div>
 </section>
@@ -351,7 +358,7 @@ td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
 <div class="tl-mile" style="left:300px"><i></i><b>기획발표</b></div>
 <div class="tl-mile" style="left:720px"><i></i><b>개발일지</b></div>
 <div class="tl-mile" style="left:976px"><i></i><b>필수 71/71</b></div>
-<div class="tl-mile" style="left:1360px"><i></i><b>시연 녹화</b></div>
+<div class="tl-mile" style="left:1488px"><i></i><b>시연 녹화</b></div>
 <div class="tl-mile" style="left:1616px"><i></i><b>최종발표</b></div>
 <div class="tl-name" style="top:118px"><b>배진혁</b><em>모델 28 · 소리 58<br>문서 11</em></div>
 <div class="tl-bar b0" style="left:204px;top:116px;width:192px">기획 · 설계서</div>
@@ -376,11 +383,15 @@ td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
 <div class="tl-bar b2" style="left:1044px;top:416px;width:120px">#7 합침</div>
 <div class="tl-bar b2 lt" style="left:532px;top:486px;width:120px">프롤로그</div>
 <div class="tl-bar b2 lt" style="left:916px;top:486px;width:120px">지은 · 엔딩</div>
-<div class="tl-name" style="top:568px"><b>송아현</b><em>판매 16단계 · PR 2<br>합친 PR 2</em></div>
-<div class="tl-bar b3" style="left:532px;top:566px;width:120px">판매 16단계</div>
+<div class="tl-name" style="top:568px"><b>송아현</b><em>커밋 36 · PR 2<br>합친 PR 2 · Quest</em></div>
+<div class="tl-bar b3" style="left:404px;top:566px;width:120px">모델 톤</div>
+<div class="tl-bar b3" style="left:532px;top:566px;width:248px">판매 16단계</div>
+<div class="tl-bar b3" style="left:1044px;top:566px;width:248px">Quest 플레이</div>
 <div class="tl-bar b3" style="left:1300px;top:566px;width:120px">#8·#9 합침</div>
-<div class="tl-bar b3 lt" style="left:532px;top:636px;width:120px">연습 손님</div>
+<div class="tl-bar b3 lt" style="left:532px;top:636px;width:248px">연습 손님</div>
+<div class="tl-bar b3 lt" style="left:1044px;top:636px;width:248px">화면 공유 · 고칠 점</div>
 <div class="tl-bar b3 lt" style="left:1300px;top:636px;width:120px">엔딩 문구</div>
+<div class="tl-bar b3 lt" style="left:1428px;top:636px;width:120px">시연 녹화</div>
 </div>
   <div class="tl-src">GitHub 커밋 107개 · PR 10개 · 공유 문서 날짜로 거꾸로 정리</div>
   <div class="page">12</div>
