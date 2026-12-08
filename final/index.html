@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>3조 두의 붕어빵가게 최종발표</title>
+<link rel="icon" href="favicon.svg">
+<style>
+@font-face { font-family: Jua; src: url(fonts/Jua-Regular.ttf); }
+@font-face { font-family: Noto; src: url(fonts/NotoSansKR-Variable.ttf); font-weight: 100 900; }
+:root { --navy:#1c2342; --navy2:#2a3460; --cream:#fff6e4; --orange:#f28a24; --red:#e2483d; --green:#3aa776; --ink:#232842; --mute:#6b7090; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0d1020; height: 100%; overflow: hidden; }
+body { font-family: Noto, sans-serif; color: var(--ink); }
+.deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; background: var(--cream); padding: 96px 120px; display: none; overflow: hidden; }
+.slide.on { display: block; }
+.slide.dark { background: var(--navy); color: var(--cream); }
+h1, h2, h3, .jua { font-family: Jua, sans-serif; font-weight: 400; }
+h2 { font-size: 76px; line-height: 1.1; margin-bottom: 18px; }
+h2 small { display: block; font-family: Noto; font-size: 30px; font-weight: 500; color: var(--mute); margin-top: 14px; }
+.dark h2 small { color: #b8bdd8; }
+.kicker { font-family: Jua; font-size: 30px; color: var(--orange); margin-bottom: 10px; }
+p, li { font-size: 32px; line-height: 1.55; }
+ul { list-style: none; }
+li { padding-left: 34px; position: relative; margin-bottom: 14px; }
+li::before { content: ""; position: absolute; left: 4px; top: 19px; width: 14px; height: 14px; border-radius: 50%; background: var(--orange); }
+b { color: var(--orange); font-weight: 700; }
+.dark b { color: #ffb366; }
+.page { position: absolute; right: 56px; bottom: 36px; font-size: 22px; color: var(--mute); }
+.dark .page { color: #8a90b5; }
+.shot { border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 10px 30px rgba(20,25,60,.18); }
+.shot img, .shot video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cap { font-size: 26px; line-height: 1.45; margin-top: 14px; }
+.cap .jua { font-size: 32px; display: block; color: var(--ink); }
+.dark .cap .jua { color: var(--cream); }
+.grid { display: grid; gap: 36px; }
+.tag { display: inline-block; font-family: Jua; font-size: 26px; padding: 6px 18px; border-radius: 999px; background: var(--orange); color: #fff; margin-right: 10px; }
+
+/* 1 표지 */
+.cover { padding: 0; }
+.cover img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,24,50,.92) 0%, rgba(20,24,50,.75) 42%, rgba(20,24,50,0) 70%); }
+.cover .txt { position: absolute; left: 120px; top: 230px; color: var(--cream); }
+.cover h1 { font-size: 150px; line-height: 1.05; color: #fff; }
+.cover .sub { font-size: 38px; margin: 28px 0 70px; color: #ffd9a8; }
+.cover .team { font-size: 30px; line-height: 1.8; }
+.cover .team span { font-family: Jua; font-size: 34px; color: #fff; margin-right: 12px; }
+
+/* 흐름 카드 */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 56px; }
+.flow .step { position: relative; }
+.flow .step .shot { height: 230px; }
+.flow .num { font-family: Jua; font-size: 28px; color: var(--orange); margin-top: 18px; }
+.flow .step:not(:last-child)::after { content: "→"; position: absolute; right: -27px; top: 92px; font-size: 34px; color: var(--orange); }
+
+table { border-collapse: collapse; width: 100%; font-size: 29px; }
+th { font-family: Jua; font-weight: 400; font-size: 30px; text-align: left; color: var(--mute); padding: 0 24px 16px 0; border-bottom: 3px solid var(--ink); }
+td { padding: 22px 24px 22px 0; border-bottom: 1px solid #d9cfbd; vertical-align: top; line-height: 1.45; }
+td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
+
+.stat { background: #fff; border-radius: 20px; padding: 26px 30px; }
+.stat .n { font-family: Jua; font-size: 64px; color: var(--orange); line-height: 1; }
+.stat .l { font-size: 24px; color: var(--mute); margin-top: 10px; }
+
+.tl { position: relative; margin-top: 20px; }
+.tl .row { display: grid; grid-template-columns: 130px 1fr; gap: 26px; padding: 12px 0; font-size: 27px; line-height: 1.4; }
+.tl .d { font-family: Jua; font-size: 30px; color: var(--orange); }
+
+.role { background: #fff; border-radius: 24px; padding: 34px 36px; }
+.role h3 { font-size: 46px; }
+.role .r { font-size: 26px; color: var(--orange); font-family: Jua; margin: 4px 0 18px; }
+.role li { font-size: 27px; margin-bottom: 8px; }
+.role li::before { top: 16px; width: 11px; height: 11px; }
+
+.hard { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 44px; margin-top: 50px; }
+.hard .c { background: var(--navy2); border-radius: 24px; padding: 44px 46px; min-height: 290px; }
+.hard .q { font-family: Jua; font-size: 42px; color: #ffb366; margin-bottom: 10px; }
+.hard .a { font-size: 31px; line-height: 1.5; color: var(--cream); }
+
+.src { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 70px; margin-top: 50px; }
+.src h3 { font-size: 44px; color: var(--orange); margin-bottom: 8px; }
+.src p { font-size: 29px; line-height: 1.6; }
+
+.end { padding: 0; }
+.end img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.end .veil { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,24,50,.95) 0%, rgba(20,24,50,.6) 35%, rgba(20,24,50,0) 60%); }
+.end .txt { position: absolute; left: 120px; bottom: 110px; color: #fff; }
+.end h1 { font-size: 130px; }
+.end p { font-size: 36px; color: #ffd9a8; }
+
+.chap { display: flex; justify-content: center; gap: 14px; margin-top: 22px; }
+.chap button { font: 24px Jua, sans-serif; color: var(--cream); background: var(--navy2); border: 2px solid #4a5590; border-radius: 999px; padding: 8px 22px; cursor: pointer; }
+.chap button:hover { border-color: var(--orange); color: #ffb366; }
+.cycle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px; margin-top: 44px; }
+.cycle .st { position: relative; background: #fff; border-radius: 24px; padding: 30px 32px 26px; box-shadow: 0 8px 24px rgba(20,25,60,.08); }
+.cycle .st:not(:last-child)::after { content: "→"; position: absolute; right: -46px; top: 42%; font-size: 40px; color: var(--orange); }
+.cycle .no { position: absolute; top: -22px; left: 28px; width: 48px; height: 48px; border-radius: 50%; background: var(--orange); color: #fff; font: 28px/48px Jua, sans-serif; text-align: center; }
+.cycle h3 { font-size: 44px; margin: 8px 0 12px; }
+.cycle .who span { display: inline-block; font: 22px Jua, sans-serif; background: var(--navy); color: var(--cream); border-radius: 999px; padding: 4px 14px; margin: 0 6px 8px 0; }
+.cycle p { font-size: 24px; line-height: 1.5; margin-top: 10px; }
+.cycle .out { margin-top: 18px; padding-top: 14px; border-top: 2px dashed #e3d7c2; font: 24px Jua, sans-serif; color: var(--orange); }
+.slide .loop { display: block; margin: 0 auto; }
+.loopcap { text-align: center; font: 28px Jua, sans-serif; color: var(--orange); margin-top: -4px; }
+.rule { text-align: center; font-size: 23px; color: var(--mute); margin-top: 26px; }
+.role .pr { margin-top: 18px; padding-top: 12px; border-top: 2px dashed #e3d7c2; font: 22px Jua, sans-serif; color: var(--orange); }
+.tl { position: relative; height: 700px; margin-top: 30px; }
+.tl-col { position: absolute; top: 0; bottom: 0; border-left: 1px solid #e3d7c2; }
+.tl-col.tl-alt { background: rgba(255,255,255,.45); }
+.tl-col span { position: absolute; top: 0; left: 0; right: 0; text-align: center; font: 22px Jua, sans-serif; color: var(--mute); }
+.tl-mile { position: absolute; top: 44px; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+.tl-mile i { display: block; width: 18px; height: 18px; margin: 0 auto 4px; background: var(--navy); transform: rotate(45deg); }
+.tl-mile b { font: 20px Jua, sans-serif; color: var(--navy); }
+.tl-name { position: absolute; left: 0; width: 236px; height: 110px; padding-top: 14px; }
+.tl-name b { display: block; font: 38px Jua, sans-serif; line-height: 1; }
+.tl-name span { display: block; font-size: 20px; color: var(--mute); margin-top: 6px; }
+.tl-name em { display: block; font: 19px Jua, sans-serif; font-style: normal; color: var(--orange); margin-top: 6px; }
+.tl-bar { position: absolute; height: 84px; border-radius: 14px; padding: 8px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font: 21px/1.2 Jua, sans-serif; color: #fff; }
+.tl-bar.b0 { background: #f28a24; } .tl-bar.b1 { background: #3aa776; } .tl-bar.b2 { background: #4a62c9; } .tl-bar.b3 { background: #d0508a; }
+.tl-src { position: absolute; left: 120px; bottom: 40px; font-size: 22px; color: var(--mute); }
+.learn { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; margin-top: 56px; }
+.learn .shot, .learn .merge { height: 420px; }
+.learn h3 { font-size: 40px; line-height: 1.2; margin-top: 26px; color: #ffb366; }
+.learn p { font-size: 26px; color: #d8dcf0; margin-top: 10px; }
+.merge { border-radius: 20px; background: var(--navy2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.merge .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.merge .chips span { font: 24px Jua, sans-serif; background: #fff6e4; color: var(--navy); border-radius: 12px; padding: 8px 16px; text-align: center; }
+.merge .arr { font-size: 48px; color: #ffb366; line-height: 1; }
+.merge .main { font: 32px Jua, sans-serif; background: var(--orange); color: #fff; border-radius: 14px; padding: 14px 26px; }
+/* 글자 최소 · 이미지 크게 */
+.lb { font: 34px Jua, sans-serif; margin-top: 14px; }
+.dark .lb { color: var(--cream); }
+.flow.big { margin-top: 70px; }
+.flow.big .shot { height: 560px; }
+.flow.big .step:not(:last-child)::after { top: 260px; }
+.flow.big .lb { text-align: center; }
+.g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px 36px; margin-top: 34px; }
+.g3 .shot { height: 300px; }
+.g3.tall { margin-top: 50px; } .g3.tall .shot { height: 620px; }
+.bake { display: grid; grid-template-columns: 1.75fr 1fr; gap: 36px; margin-top: 34px; }
+.bake .main { height: 700px; }
+.bake .side { display: grid; gap: 24px; } .bake .side .shot { height: 290px; }
+.hide { display: grid; grid-template-columns: 150px repeat(3,1fr); gap: 20px 30px; margin-top: 30px; align-items: center; }
+.hide .shot { height: 278px; }
+.hide .rl { font: 40px Jua, sans-serif; color: #ffb366; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin-top: 30px; }
+.g2 .shot { height: 300px; }
+.slide.vid { padding: 44px 120px; }
+.vid h2 { font-size: 60px; margin-bottom: 20px; }
+.vid .vbox { width: 1460px; height: 821px; margin: 0 auto; }
+.vid .chap { margin-top: 16px; }
+.cycle .st { padding: 40px 32px 30px; }
+.cycle h3 { font-size: 54px; }
+.cycle .who span { font-size: 26px; }
+.cycle .out { font-size: 30px; }
+.stats { display: flex; justify-content: center; gap: 40px; margin-top: 30px; }
+.stats .stat { min-width: 300px; text-align: center; box-shadow: 0 8px 24px rgba(20,25,60,.08); }
+.stats .stat .n { font-size: 80px; } .stats .stat .l { font: 28px Jua, sans-serif; }
+.learn .shot, .learn .merge { height: 600px; }
+.learn h3 { font-size: 42px; }
+.tl { height: 720px; }
+.tl-bar { height: 64px; padding: 4px 8px; font-size: 22px; }
+.tl-bar.lt { opacity: .78; }
+.tl-bar { font-size: 20px; white-space: nowrap; }
+.tl-name { width: 186px; }
+.g4 { display: grid; grid-template-columns: 640px 640px; gap: 30px 40px; justify-content: center; margin-top: 30px; }
+.g4 .shot { height: 360px; position: relative; }
+.g4 .chip { position: absolute; left: 18px; bottom: 16px; font: 34px Jua, sans-serif; color: #fff; background: rgba(28,35,66,.85); border-radius: 999px; padding: 6px 22px; }
+.bake > div > .shot.main { height: 640px; }
+.learn .shot, .learn .merge { height: 420px; }
+.hint { position: fixed; left: 16px; bottom: 12px; color: #555b80; font: 14px Noto, sans-serif; }
+@media print {
+  .chap { display: none; }
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: none; }
+  .deck { position: static; transform: none !important; }
+  .slide { display: block !important; position: relative; page-break-after: always; break-after: page; }
+  .hint { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide cover">
+  <img class="bg" src="img/표지_팀_v2.png" alt="">
+  <div class="veil"></div>
+  <div class="txt">
+    <div class="kicker" style="font-size:36px">확장현실디자인 3조 최종발표</div>
+    <h1>두의<br>붕어빵가게</h1>
+    <div class="sub">예비신부 몰래 붕어빵을 굽는 1인칭 VR 게임</div>
+    <div class="team">
+      <div><span>배진혁</span>기획, PM</div>
+      <div><span>선두원</span>공간, 통합</div>
+      <div><span>심은지</span>인터랙션</div>
+      <div><span>송아현</span>인터랙션</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">게임 소개</div>
+  <h2>60일 안에 3,500만 원, 들키면 파혼</h2>
+  <div class="g4">
+    <div class="shot"><video class="clip" src="clip/living.mp4" muted loop playsinline preload="auto"></video><span class="chip">1 거실</span></div>
+    <div class="shot"><video class="clip" src="clip/sell_wow.mp4" muted loop playsinline preload="auto"></video><span class="chip">2 연습 손님</span></div>
+    <div class="shot"><video class="clip" src="clip/play_timer.mp4" muted loop playsinline preload="auto"></video><span class="chip">3 장사 120초</span></div>
+    <div class="shot"><video class="clip" src="clip/end_clear.mp4" muted loop playsinline preload="auto"></video><span class="chip">4 엔딩</span></div>
+  </div>
+  <div class="page">2</div>
+</section>
+
+<!-- 3 -->
+<section class="slide dark">
+  <div class="kicker">프롤로그</div>
+  <h2>거실에서 포장마차로</h2>
+  <div class="g3">
+    <div><div class="shot"><video class="clip" src="clip/p_calib.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">1 눈높이 재기</div></div>
+    <div><div class="shot"><video class="clip" src="clip/p_guide.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">2 조작 안내</div></div>
+    <div><div class="shot"><video class="clip" src="clip/p_tv.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">3 TV 속보</div></div>
+    <div><div class="shot"><video class="clip" src="clip/p_phone.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">4 잔고</div></div>
+    <div><div class="shot"><video class="clip" src="clip/p_rich.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">5 20억 사장님</div></div>
+    <div><div class="shot"><video class="clip" src="clip/p_d60.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">6 D-60</div></div>
+  </div>
+  <div class="page">3</div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">핵심 경험 1</div>
+  <h2>굽기: 1구 틀 8개</h2>
+  <div class="bake">
+    <div class="shot main"><video class="clip" src="clip/bake_main.mp4" muted loop playsinline preload="auto"></video></div>
+    <div class="side">
+      <div><div class="shot"><video class="clip" src="clip/bake_pour.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">붓기</div></div>
+      <div><div class="shot"><video class="clip" src="clip/bake_combo.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">콤보</div></div>
+    </div>
+  </div>
+  <div class="page">4</div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">핵심 경험 2</div>
+  <h2>판매: 봉투에 담아 건네기</h2>
+  <div class="bake">
+    <div><div class="shot main"><video class="clip" src="clip/sell_order.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">주문</div></div>
+    <div class="side">
+      <div><div class="shot"><video class="clip" src="clip/sell_wow.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">"와!"</div></div>
+      <div><div class="shot"><video class="clip" src="clip/sell_angry.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">"흥!"</div></div>
+    </div>
+  </div>
+  <div class="page">5</div>
+</section>
+
+<!-- 6 -->
+<section class="slide dark">
+  <div class="kicker">핵심 경험 3</div>
+  <h2>숨기: 지은이 지나갈 때, 전화가 올 때</h2>
+  <div class="hide">
+    <div class="rl">지나가기</div>
+    <div><div class="shot"><video class="clip" src="clip/hide_warn.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">경고</div></div>
+    <div><div class="shot"><video class="clip" src="clip/hide_crouch.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">숙이기</div></div>
+    <div><div class="shot"><video class="clip" src="clip/hide_board.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">메뉴판으로 가리기</div></div>
+    <div class="rl">전화</div>
+    <div><div class="shot"><video class="clip" src="clip/phone_ear.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">귀에 대기</div></div>
+    <div><div class="shot"><video class="clip" src="clip/phone_bell.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">벨 치기</div></div>
+    <div><div class="shot"><video class="clip" src="clip/phone_ok.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">안 들킴</div></div>
+  </div>
+  <div class="page">6</div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">결과와 엔딩</div>
+  <h2>120초 뒤 결과 카드, 그리고 엔딩</h2>
+  <div class="g2">
+    <div><div class="shot"><video class="clip" src="clip/end_timer.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">D-0, 장사 끝</div></div>
+    <div><div class="shot"><video class="clip" src="clip/end_result.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">결과 카드</div></div>
+    <div><div class="shot"><video class="clip" src="clip/end_clear.mp4" muted loop playsinline preload="auto"></video></div><div class="lb">잔금 완납</div></div>
+    <div><div class="shot"><video class="clip" src="clip/end_caught.mp4" muted loop playsinline preload="auto"></video></div><div class="lb" style="color:var(--red)">딱 걸렸다</div></div>
+  </div>
+  <div class="page">7</div>
+</section>
+
+<!-- 8 -->
+<section class="slide dark vid">
+  <div class="kicker">시연 영상 1 · Meta Quest 녹화</div>
+  <h2>잔금 완납</h2>
+  <div class="shot vbox"><video id="demo" src="video/시연_잔금완납.mp4#t=76" controls preload="metadata" poster="img/play/sell_wow.jpg"></video></div>
+  <div class="chap">
+    <button data-t="0">거실 0:00</button><button data-t="43">연습 손님 0:43</button><button data-t="76">장사 시작 1:16</button><button data-t="102">지은 지나가기 1:42</button><button data-t="130">전화 2:10</button><button data-t="194">결과·엔딩 3:14</button>
+  </div>
+  <div class="page">8</div>
+</section>
+
+<!-- 9 -->
+<section class="slide dark vid">
+  <div class="kicker">시연 영상 2 · Meta Quest 녹화</div>
+  <h2>딱 걸렸다</h2>
+  <div class="shot vbox"><video src="video/시연_딱걸렸다.mp4" controls preload="metadata" poster="img/play/end_red.jpg"></video></div>
+  <div class="page">9</div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">팀원별 역할 및 기여도</div>
+  <h2>누가, 언제, 무엇을</h2>
+<div class="tl">
+<div class="tl-col" style="left:200px;width:200px"><span>11/18~29</span></div>
+<div class="tl-col tl-alt" style="left:400px;width:128px"><span>11/30</span></div>
+<div class="tl-col" style="left:528px;width:128px"><span>12/1</span></div>
+<div class="tl-col tl-alt" style="left:656px;width:128px"><span>12/2</span></div>
+<div class="tl-col" style="left:784px;width:128px"><span>12/3</span></div>
+<div class="tl-col tl-alt" style="left:912px;width:128px"><span>12/4</span></div>
+<div class="tl-col" style="left:1040px;width:128px"><span>12/5</span></div>
+<div class="tl-col tl-alt" style="left:1168px;width:128px"><span>12/6</span></div>
+<div class="tl-col" style="left:1296px;width:128px"><span>12/7</span></div>
+<div class="tl-col tl-alt" style="left:1424px;width:128px"><span>12/8</span></div>
+<div class="tl-col" style="left:1552px;width:128px"><span>12/9</span></div>
+<div class="tl-mile" style="left:300px"><i></i><b>기획발표</b></div>
+<div class="tl-mile" style="left:720px"><i></i><b>개발일지</b></div>
+<div class="tl-mile" style="left:976px"><i></i><b>필수 71/71</b></div>
+<div class="tl-mile" style="left:1360px"><i></i><b>시연 녹화</b></div>
+<div class="tl-mile" style="left:1616px"><i></i><b>최종발표</b></div>
+<div class="tl-name" style="top:118px"><b>배진혁</b><em>모델 28 · 소리 58<br>문서 11</em></div>
+<div class="tl-bar b0" style="left:204px;top:116px;width:192px">기획 · 설계서</div>
+<div class="tl-bar b0" style="left:404px;top:116px;width:248px">명세서 · 에셋</div>
+<div class="tl-bar b0" style="left:660px;top:116px;width:248px">일지 · 역할 배분</div>
+<div class="tl-bar b0" style="left:916px;top:116px;width:120px">현황 보고</div>
+<div class="tl-bar b0" style="left:1172px;top:116px;width:248px">장갑 손</div>
+<div class="tl-bar b0 lt" style="left:204px;top:186px;width:192px">스토리 · 기획발표</div>
+<div class="tl-bar b0 lt" style="left:404px;top:186px;width:120px">노점 조사</div>
+<div class="tl-bar b0 lt" style="left:1300px;top:186px;width:248px">발표 자료</div>
+<div class="tl-name" style="top:268px"><b>선두원</b><em>커밋 13 · PR 3</em></div>
+<div class="tl-bar b1" style="left:204px;top:266px;width:192px">스토리 초안</div>
+<div class="tl-bar b1" style="left:532px;top:266px;width:248px">거실 · 포장마차 · 거리</div>
+<div class="tl-bar b1" style="left:916px;top:266px;width:120px">씬 옮김</div>
+<div class="tl-bar b1" style="left:1044px;top:266px;width:376px">메인 씬 통합</div>
+<div class="tl-bar b1 lt" style="left:660px;top:336px;width:120px">물건 13곳</div>
+<div class="tl-bar b1 lt" style="left:1300px;top:336px;width:120px">장갑 손</div>
+<div class="tl-name" style="top:418px"><b>심은지</b><em>기능 6 · PR 5</em></div>
+<div class="tl-bar b2" style="left:204px;top:416px;width:192px">스토리 초안</div>
+<div class="tl-bar b2" style="left:532px;top:416px;width:120px">공통 · 굽기</div>
+<div class="tl-bar b2" style="left:916px;top:416px;width:120px">틀 8개</div>
+<div class="tl-bar b2" style="left:1044px;top:416px;width:120px">#7 합침</div>
+<div class="tl-bar b2 lt" style="left:532px;top:486px;width:120px">프롤로그</div>
+<div class="tl-bar b2 lt" style="left:916px;top:486px;width:120px">지은 · 엔딩</div>
+<div class="tl-name" style="top:568px"><b>송아현</b><em>판매 16단계 · PR 2<br>합친 PR 2</em></div>
+<div class="tl-bar b3" style="left:532px;top:566px;width:120px">판매 16단계</div>
+<div class="tl-bar b3" style="left:1300px;top:566px;width:120px">#8·#9 합침</div>
+<div class="tl-bar b3 lt" style="left:532px;top:636px;width:120px">연습 손님</div>
+<div class="tl-bar b3 lt" style="left:1300px;top:636px;width:120px">엔딩 문구</div>
+</div>
+  <div class="tl-src">GitHub 커밋 107개 · PR 10개 · 공유 문서 날짜로 거꾸로 정리</div>
+  <div class="page">10</div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">개발 방식</div>
+  <h2>네 단계를 한 바퀴로</h2>
+  <div class="cycle">
+    <div class="st"><div class="no">1</div><h3>설계</h3>
+      <div class="who"><span>배진혁</span></div>
+      <div class="out">명세서 · 에셋</div></div>
+    <div class="st"><div class="no">2</div><h3>따로 만들기</h3>
+      <div class="who"><span>심은지</span><span>송아현</span><span>선두원</span></div>
+      <div class="out">기능별 PR</div></div>
+    <div class="st"><div class="no">3</div><h3>합치기</h3>
+      <div class="who"><span>선두원</span></div>
+      <div class="out">메인 씬 · Quest 빌드</div></div>
+    <div class="st"><div class="no">4</div><h3>같이 확인</h3>
+      <div class="who"><span>모두</span></div>
+      <div class="out">고칠 점</div></div>
+  </div>
+  <svg class="loop" viewBox="0 0 1680 120" width="1680" height="120" aria-hidden="true">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f28a24"/></marker></defs>
+    <path d="M1470 6 V70 Q1470 100 1440 100 H660 Q630 100 630 70 V14" fill="none" stroke="#f28a24" stroke-width="5" stroke-dasharray="14 10" marker-end="url(#ah)"/>
+  </svg>
+  <div class="loopcap">고칠 점이 나오면 2번부터 다시</div>
+  <div class="stats">
+    <div class="stat"><div class="n">6</div><div class="l">기능 프리팹</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">합친 PR</div></div>
+    <div class="stat"><div class="n">71/71</div><div class="l">필수 작업</div></div>
+  </div>
+  <div class="page">11</div>
+</section>
+
+<!-- 12 -->
+<section class="slide dark">
+  <div class="kicker">배우고 느낀 점</div>
+  <h2>만들면서 알게 된 것</h2>
+  <div class="learn">
+    <div class="lc"><div class="shot"><video class="clip" src="clip/hide_board.mp4" muted loop playsinline preload="auto"></video></div><h3>몸으로 하면 몰입된다</h3></div>
+    <div class="lc"><div class="shot"><video class="clip" src="clip/bake_main.mp4" muted loop playsinline preload="auto"></video></div><h3>실물이 답이다</h3></div>
+    <div class="lc"><div class="shot"><video class="clip" src="clip/bake_pour.mp4" muted loop playsinline preload="auto"></video></div><h3>헤드셋을 써야 보인다</h3></div>
+    <div class="lc"><div class="merge">
+        <div class="chips"><span>굽기</span><span>판매</span><span>지은</span><span>프롤로그</span><span>타이머</span><span>엔딩</span></div>
+        <div class="arr">↓</div><div class="main">메인 씬 1개</div></div>
+      <h3>나눠 만들고 합친다</h3></div>
+  </div>
+  <div class="page">12</div>
+</section>
+
+<!-- 13 -->
+<section class="slide end">
+  <img src="img/아웃트로_붕어빵집_v3.png" alt="">
+  <div class="veil"></div>
+  <div class="txt"><h1>감사합니다</h1><p>3조 두의 붕어빵가게 · 배진혁, 선두원, 심은지, 송아현</p></div>
+</section>
+
+</div>
+<div class="hint">← → 또는 스페이스로 넘기기 · F 전체 화면</div>
+<script>
+const deck = document.getElementById('deck');
+const slides = [...deck.querySelectorAll('.slide')];
+let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); deck.style.transform = `translate(-50%,-50%) scale(${s})`; }
+function show(n) {
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, k) => s.classList.toggle('on', k === i));
+  document.querySelectorAll('video').forEach(v => { if (!v.closest('.on')) v.pause(); else if (v.classList.contains('clip')) { v.currentTime = 0; v.play().catch(() => {}); } });
+  history.replaceState(null, '', '#' + (i + 1));
+}
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+});
+document.querySelectorAll('.chap button').forEach(b => b.onclick = e => { e.stopPropagation(); const v = document.getElementById('demo'); v.currentTime = +b.dataset.t; v.play(); });
+addEventListener('click', e => { if (!e.target.closest('video, .chap')) show(i + (e.clientX > innerWidth / 3 ? 1 : -1)); });
+addEventListener('resize', fit);
+fit(); show(i);
+</script>
+</body>
+</html>
