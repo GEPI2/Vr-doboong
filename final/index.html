@@ -176,6 +176,12 @@ td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
 .v3 .no { width: 50px; height: 50px; flex: none; border-radius: 50%; background: var(--orange); color: #fff; font: 28px/50px Jua, sans-serif; text-align: center; }
 .v3.seq .card:not(:last-child)::after, .v3.or .card:first-child::after { content: "→"; position: absolute; right: -56px; top: 40%; font: 44px Jua, sans-serif; color: var(--orange); }
 .v3.or .card:nth-child(2)::after { content: "또는"; position: absolute; right: -66px; top: 41%; width: 60px; text-align: center; font: 26px Jua, sans-serif; color: #ffb366; }
+.cycle { margin-top: 60px; }
+.cycle .st { padding: 34px 26px 24px; }
+.cycle .pic { aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; margin-bottom: 6px; }
+.cycle .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cycle h3 { font-size: 46px; margin: 14px 0 10px; }
+.cycle .st:not(:last-child)::after { top: 34%; }
 .hint { position: fixed; left: 16px; bottom: 12px; color: #555b80; font: 14px Noto, sans-serif; }
 #boot { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: #0d1020 url(img/표지_팀_v2.png) center/cover; }
 #boot::before { content: ""; position: absolute; inset: 0; background: rgba(13,16,32,.82); }
@@ -402,16 +408,16 @@ td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
   <div class="kicker">개발 방식</div>
   <h2>설계, 따로 만들기, 합치기, 같이 확인</h2>
   <div class="cycle">
-    <div class="st"><div class="no">1</div><h3>설계</h3>
+    <div class="st"><div class="no">1</div><div class="pic"><img src="img/process/1_spec.jpg" alt=""></div><h3>설계</h3>
       <div class="who"><span>배진혁</span></div>
       <div class="out">명세서 · 에셋</div></div>
-    <div class="st"><div class="no">2</div><h3>따로 만들기</h3>
+    <div class="st"><div class="no">2</div><div class="pic"><img src="img/process/2_parts.jpg" alt=""></div><h3>따로 만들기</h3>
       <div class="who"><span>심은지</span><span>송아현</span><span>선두원</span></div>
       <div class="out">기능별 PR</div></div>
-    <div class="st"><div class="no">3</div><h3>합치기</h3>
+    <div class="st"><div class="no">3</div><div class="pic"><img src="img/process/3_main.jpg" alt=""></div><h3>합치기</h3>
       <div class="who"><span>선두원</span></div>
       <div class="out">메인 씬 · Quest 빌드</div></div>
-    <div class="st"><div class="no">4</div><h3>같이 확인</h3>
+    <div class="st"><div class="no">4</div><div class="pic"><img src="img/process/4_quest.jpg" alt=""></div><h3>같이 확인</h3>
       <div class="who"><span>모두</span></div>
       <div class="out">고칠 점</div></div>
   </div>
