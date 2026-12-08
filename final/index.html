@@ -10,7 +10,7 @@
 :root { --navy:#1c2342; --navy2:#2a3460; --cream:#fff6e4; --orange:#f28a24; --red:#e2483d; --green:#3aa776; --ink:#232842; --mute:#6b7090; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #0d1020; height: 100%; overflow: hidden; }
-body { font-family: Noto, sans-serif; color: var(--ink); }
+body { font-family: Noto, sans-serif; color: var(--ink); word-break: keep-all; }
 .deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
 .slide { position: absolute; inset: 0; width: 1920px; height: 1080px; background: var(--cream); padding: 96px 120px; display: none; overflow: hidden; }
 .slide.on { display: block; }
@@ -182,6 +182,16 @@ td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
 .cycle .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cycle h3 { font-size: 46px; margin: 14px 0 10px; }
 .cycle .st:not(:last-child)::after { top: 34%; }
+table.vs { margin-top: 40px; }
+table.vs th { font-size: 32px; padding-bottom: 18px; }
+table.vs th:last-child { color: var(--orange); }
+table.vs td { font-size: 31px; padding: 22px 30px 22px 0; }
+table.vs td:first-child { font-size: 36px; width: 150px; }
+table.vs td:nth-child(2) { color: var(--mute); width: 520px; }
+table.vs td:last-child { font-weight: 600; }
+.take { margin-top: 40px; font: 40px Jua, sans-serif; color: var(--orange); }
+.hard { margin-top: 44px; }
+.hard .c { min-height: 0; }
 .hint { position: fixed; left: 16px; bottom: 12px; color: #555b80; font: 14px Noto, sans-serif; }
 #boot { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: #0d1020 url(img/표지_팀_v2.png) center/cover; }
 #boot::before { content: ""; position: absolute; inset: 0; background: rgba(13,16,32,.82); }
@@ -430,19 +440,31 @@ td:first-child { font-family: Jua; font-size: 32px; white-space: nowrap; }
 </section>
 
 <!-- 12 -->
-<section class="slide dark">
-  <div class="kicker">배우고 느낀 점</div>
-  <h2>만들면서 알게 된 것</h2>
-  <div class="learn">
-    <div class="lc"><div class="shot"><video class="clip" data-src="clip/hide_board.mp4" muted loop playsinline></video></div><h3>몸으로 하면 몰입된다</h3></div>
-    <div class="lc"><div class="shot"><video class="clip" data-src="clip/bake_main.mp4" muted loop playsinline></video></div><h3>실물이 답이다</h3></div>
-    <div class="lc"><div class="shot"><video class="clip" data-src="clip/bake_pour.mp4" muted loop playsinline></video></div><h3>헤드셋을 써야 보인다</h3></div>
-    <div class="lc"><div class="merge">
-        <div class="chips"><span>굽기</span><span>판매</span><span>지은</span><span>프롤로그</span><span>타이머</span><span>엔딩</span></div>
-        <div class="arr">↓</div><div class="main">메인 씬 1개</div></div>
-      <h3>나눠 만들고 합친다</h3></div>
-  </div>
+<section class="slide">
+  <div class="kicker">배우고 느낀 점 1</div>
+  <h2>VR이라서 할 수 있었던 것</h2>
+  <table class="vs">
+    <tr><th></th><th>키보드·마우스 게임</th><th>두의 붕어빵가게 (VR)</th></tr>
+    <tr><td>숨기</td><td>숨기 키를 누른다</td><td>실제로 몸을 숙이거나 메뉴판을 들어 얼굴을 가린다</td></tr>
+    <tr><td>전화</td><td>버튼으로 받는다</td><td>휴대폰을 집어 귀에 대고, 탁상 벨을 손으로 쳐서 둘러댄다</td></tr>
+    <tr><td>굽기</td><td>클릭하면 뒤집힌다</td><td>주전자를 기울여 붓고, 손목을 돌려 틀을 뒤집는다</td></tr>
+    <tr><td>주변</td><td>화면 앞쪽만 본다</td><td>고개를 돌려 손님과 거리, 다가오는 지은을 직접 살핀다</td></tr>
+    <tr><td>내 몸</td><td>누구나 같은 카메라 높이</td><td>시작할 때 눈높이를 재서, 키에 맞춰 숨었는지 판정한다</td></tr>
+  </table>
+  <div class="take">몸으로 하는 동작이 그대로 게임 규칙이 된다</div>
   <div class="page">14</div>
+</section>
+
+<section class="slide dark">
+  <div class="kicker">배우고 느낀 점 2</div>
+  <h2>어려웠던 점</h2>
+  <div class="hard">
+    <div class="c"><div class="q">헤드셋이 한 대뿐</div><div class="a">Quest가 아현에게만 있어 대부분 PC 시뮬레이터로 만들었다. 컨트롤러 모양 손, 시야를 가리는 장갑 소매는 헤드셋을 써 보고서야 찾았다.</div></div>
+    <div class="c"><div class="q">기획과 실물이 달랐다</div><div class="a">2구 틀 두 개로 기획했는데, 실제 노점은 틀 하나에 한 마리씩 굽는다. 1구 틀 여덟 개로 바꾸고 판정과 콤보를 다시 맞췄다.</div></div>
+    <div class="c"><div class="q">사람마다 키가 다르다</div><div class="a">같은 자세라도 키에 따라 숨었는지가 달라졌다. 시작할 때 3초 동안 눈높이를 재고, 그보다 20cm 내려가면 숨은 것으로 정했다.</div></div>
+    <div class="c"><div class="q">넷이 만든 것을 하나로</div><div class="a">두원 저장소에는 판매 스크립트가 지워진 채 올라가 그대로 합칠 수 없었다. 기능을 프리팹 하나씩으로 나누고, 메인 씬은 두원 한 명만 고치도록 정했다.</div></div>
+  </div>
+  <div class="page">15</div>
 </section>
 
 <!-- 13 -->
