@@ -228,19 +228,19 @@ table.vs td:last-child { font-weight: 600; }
 .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .rules .r { background: #fff; border-radius: 24px; padding: 46px 44px; border: 3px solid #f0e3cb; }
 .rules .v { font: 54px Jua, sans-serif; color: var(--ink); margin-bottom: 12px; }
-.rules .t { font-size: 30px; color: var(--mute); }
+.rules .t { font: 34px Jua, sans-serif; color: var(--orange); }
 .rules .t b { font-size: 34px; }
-.body4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin-top: 56px; }
-.body4 .c { position: relative; background: var(--navy2); border-radius: 24px; padding: 48px 38px 44px; min-height: 470px; }
+.body4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin-top: 90px; }
+.body4 .c { position: relative; background: var(--navy2); border-radius: 24px; padding: 48px 38px 44px; min-height: 400px; }
 .body4 .c:not(:last-child)::after { content: "→"; position: absolute; right: -32px; top: 50%; transform: translateY(-50%); font-size: 30px; color: var(--orange); z-index: 1; }
 .body4 .no { font: 28px Jua, sans-serif; color: var(--orange); }
-.body4 .q { font: 44px Jua, sans-serif; color: var(--cream); margin: 6px 0 30px; }
+.body4 .q { font: 50px Jua, sans-serif; color: var(--cream); margin: 10px 0 34px; }
 .body4 .n { font: 76px Jua, sans-serif; color: #ffb366; line-height: 1; margin-bottom: 26px; white-space: nowrap; }
 .body4 .n.sm { font-size: 58px; padding-top: 12px; margin-bottom: 32px; }
 .body4 .n small { font-size: 36px; margin-left: 4px; }
-.body4 .a { font-size: 28px; line-height: 1.5; color: #c9cde6; }
+.body4 .a { font-size: 32px; line-height: 1.5; color: #c9cde6; }
 .dark .thesis { color: var(--cream); }
-.take.dk { text-align: center; margin-top: 52px; font-size: 44px; color: #ffb366; }
+.take.dk { text-align: center; margin-top: 70px; font-size: 44px; color: #ffb366; }
 </style>
 </head>
 <body>
@@ -473,12 +473,12 @@ table.vs td:last-child { font-weight: 600; }
   <h2 class="thesis">몸으로 하는 동작이<br>그대로 <em>게임 규칙</em>이 된다</h2>
   <p class="thesis-sub">키보드에서는 버튼 하나였던 것을, 몸의 높이와 거리와 각도로 판정했다</p>
   <div class="rules">
-    <div class="r"><div class="v">숙인다</div><div class="t">눈높이 <b>20cm</b> 아래 → 숨음</div></div>
-    <div class="r"><div class="v">메뉴판을 든다</div><div class="t">얼굴 <b>30cm</b> 안 → 가림</div></div>
-    <div class="r"><div class="v">귀에 댄다</div><div class="t">휴대폰이 머리 <b>20cm</b> 안 → 통화</div></div>
-    <div class="r"><div class="v">벨을 친다</div><div class="t">손이 <b>8cm</b> 안 → 둘러대기</div></div>
-    <div class="r"><div class="v">기울인다</div><div class="t">주전자 <b>45°</b> → 반죽 붓기</div></div>
-    <div class="r"><div class="v">손목을 돌린다</div><div class="t">틀 <b>75°</b> → 뒤집기</div></div>
+    <div class="r"><div class="v">숙인다</div><div class="t">→ 숨음</div></div>
+    <div class="r"><div class="v">메뉴판을 든다</div><div class="t">→ 가림</div></div>
+    <div class="r"><div class="v">귀에 댄다</div><div class="t">→ 통화</div></div>
+    <div class="r"><div class="v">벨을 친다</div><div class="t">→ 둘러대기</div></div>
+    <div class="r"><div class="v">기울인다</div><div class="t">→ 반죽 붓기</div></div>
+    <div class="r"><div class="v">손목을 돌린다</div><div class="t">→ 뒤집기</div></div>
   </div>
   <div class="page">14</div>
 </section>
@@ -487,10 +487,10 @@ table.vs td:last-child { font-weight: 600; }
   <div class="kicker">배우고 느낀 점 2 · 어려웠던 점</div>
   <h2 class="thesis">가상 공간을 <em>현실의 몸</em>에 맞추기</h2>
   <div class="body4">
-    <div class="c"><div class="no">01</div><div class="q">움직임의 제약</div><div class="n">60<small>cm</small></div><div class="a">걷지 않고 제자리에서.<br>모든 동작이 팔 닿는 거리 안에</div></div>
-    <div class="c"><div class="no">02</div><div class="q">실물 크기</div><div class="n">실측</div><div class="a">실제 노점의 상판 높이와<br>틀 크기를 모델 기준으로</div></div>
-    <div class="c"><div class="no">03</div><div class="q">손이 닿는 배치</div><div class="n sm">21·54·150<small>cm</small></div><div class="a">틀, 쟁반, 손님을<br>몸에서 이 거리에</div></div>
-    <div class="c"><div class="no">04</div><div class="q">몸에 맞춘 판정</div><div class="n">20<small>cm</small></div><div class="a">고개만 숙이면 5~10cm.<br>내 눈높이를 재서 숨기 기준으로</div></div>
+    <div class="c"><div class="no">01</div><div class="q">움직임의 제약</div><div class="a">걷지 않고 제자리에서.<br>모든 동작이 팔 닿는 거리 안에</div></div>
+    <div class="c"><div class="no">02</div><div class="q">실물 크기</div><div class="a">실제 노점의 상판 높이와<br>틀 크기를 모델 기준으로</div></div>
+    <div class="c"><div class="no">03</div><div class="q">손이 닿는 배치</div><div class="a">틀, 쟁반, 손님을<br>서 있는 자리에 맞춰</div></div>
+    <div class="c"><div class="no">04</div><div class="q">몸에 맞춘 판정</div><div class="a">고개만 숙여서는 안 되게.<br>내 눈높이를 재서 숨기 기준으로</div></div>
   </div>
   <div class="take dk">VR 공간의 기준은 결국 사람의 몸이었다</div>
   <div class="page">15</div>
