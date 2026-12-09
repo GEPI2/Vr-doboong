@@ -230,6 +230,17 @@ table.vs td:last-child { font-weight: 600; }
 .rules .v { font: 54px Jua, sans-serif; color: var(--ink); margin-bottom: 12px; }
 .rules .t { font-size: 30px; color: var(--mute); }
 .rules .t b { font-size: 34px; }
+.body4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin-top: 56px; }
+.body4 .c { position: relative; background: var(--navy2); border-radius: 24px; padding: 48px 38px 44px; min-height: 470px; }
+.body4 .c:not(:last-child)::after { content: "→"; position: absolute; right: -32px; top: 50%; transform: translateY(-50%); font-size: 30px; color: var(--orange); z-index: 1; }
+.body4 .no { font: 28px Jua, sans-serif; color: var(--orange); }
+.body4 .q { font: 44px Jua, sans-serif; color: var(--cream); margin: 6px 0 30px; }
+.body4 .n { font: 76px Jua, sans-serif; color: #ffb366; line-height: 1; margin-bottom: 26px; white-space: nowrap; }
+.body4 .n.sm { font-size: 58px; padding-top: 12px; margin-bottom: 32px; }
+.body4 .n small { font-size: 36px; margin-left: 4px; }
+.body4 .a { font-size: 28px; line-height: 1.5; color: #c9cde6; }
+.dark .thesis { color: var(--cream); }
+.take.dk { text-align: center; margin-top: 52px; font-size: 44px; color: #ffb366; }
 </style>
 </head>
 <body>
@@ -473,14 +484,15 @@ table.vs td:last-child { font-weight: 600; }
 </section>
 
 <section class="slide dark">
-  <div class="kicker">배우고 느낀 점 2</div>
-  <h2>어려웠던 점</h2>
-  <div class="hard">
-    <div class="c"><div class="q">헤드셋이 한 대뿐</div><div class="a">Quest가 한 대라 대부분 PC 시뮬레이터로 만들었다. 손 모양과 장갑 소매 문제는 헤드셋을 써 보고서야 보였다.</div></div>
-    <div class="c"><div class="q">기획과 실제 노점이 달랐다</div><div class="a">실제 노점은 틀 하나에 한 마리씩 굽는다. 2구 틀 두 개를 1구 틀 여덟 개로 바꿨다.</div></div>
-    <div class="c"><div class="q">사람마다 키가 다르다</div><div class="a">같은 자세도 키에 따라 숨기 판정이 바뀌었다. 시작할 때 눈높이를 재서 판정 기준으로 삼았다.</div></div>
-    <div class="c"><div class="q">따로 만든 씬이 안 합쳐졌다</div><div class="a">기능은 프리팹 하나씩으로 나누고, 메인 씬은 두원만 고쳤다.</div></div>
+  <div class="kicker">배우고 느낀 점 2 · 어려웠던 점</div>
+  <h2 class="thesis">가상 공간을 <em>현실의 몸</em>에 맞추기</h2>
+  <div class="body4">
+    <div class="c"><div class="no">01</div><div class="q">움직임의 제약</div><div class="n">60<small>cm</small></div><div class="a">걷지 않고 제자리에서.<br>모든 동작이 팔 닿는 거리 안에</div></div>
+    <div class="c"><div class="no">02</div><div class="q">실물 크기</div><div class="n">실측</div><div class="a">실제 노점의 상판 높이와<br>틀 크기를 모델 기준으로</div></div>
+    <div class="c"><div class="no">03</div><div class="q">손이 닿는 배치</div><div class="n sm">21·54·150<small>cm</small></div><div class="a">틀, 쟁반, 손님을<br>몸에서 이 거리에</div></div>
+    <div class="c"><div class="no">04</div><div class="q">몸에 맞춘 판정</div><div class="n">20<small>cm</small></div><div class="a">고개만 숙이면 5~10cm.<br>내 눈높이를 재서 숨기 기준으로</div></div>
   </div>
+  <div class="take dk">VR 공간의 기준은 결국 사람의 몸이었다</div>
   <div class="page">15</div>
 </section>
 
