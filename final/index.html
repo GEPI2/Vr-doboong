@@ -222,6 +222,14 @@ table.vs td:last-child { font-weight: 600; }
   .slide { display: block !important; position: relative; page-break-after: always; break-after: page; }
   .hint { display: none; }
 }
+.thesis { font-size: 92px; line-height: 1.15; margin: 6px 0 22px; }
+.thesis em { font-style: normal; color: var(--orange); }
+.thesis-sub { font-size: 34px; color: var(--mute); margin-bottom: 64px; }
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.rules .r { background: #fff; border-radius: 24px; padding: 46px 44px; border: 3px solid #f0e3cb; }
+.rules .v { font: 54px Jua, sans-serif; color: var(--ink); margin-bottom: 12px; }
+.rules .t { font-size: 30px; color: var(--mute); }
+.rules .t b { font-size: 34px; }
 </style>
 </head>
 <body>
@@ -450,17 +458,17 @@ table.vs td:last-child { font-weight: 600; }
 
 <!-- 12 -->
 <section class="slide">
-  <div class="kicker">배우고 느낀 점 1</div>
-  <h2>VR이라서 할 수 있었던 것</h2>
-  <table class="vs">
-    <tr><th></th><th>키보드·마우스 게임</th><th>두의 붕어빵가게 (VR)</th></tr>
-    <tr><td>숨기</td><td>숨기 키를 누른다</td><td>실제로 몸을 숙이거나 메뉴판을 들어 얼굴을 가린다</td></tr>
-    <tr><td>전화</td><td>버튼으로 받는다</td><td>휴대폰을 집어 귀에 대고, 탁상 벨을 손으로 쳐서 둘러댄다</td></tr>
-    <tr><td>굽기</td><td>클릭하면 뒤집힌다</td><td>주전자를 기울여 붓고, 손목을 돌려 틀을 뒤집는다</td></tr>
-    <tr><td>주변</td><td>화면 앞쪽만 본다</td><td>고개를 돌려 손님과 거리, 다가오는 지은을 직접 살핀다</td></tr>
-    <tr><td>내 몸</td><td>누구나 같은 카메라 높이</td><td>시작할 때 눈높이를 재서, 키에 맞춰 숨었는지 판정한다</td></tr>
-  </table>
-  <div class="take">몸으로 하는 동작이 그대로 게임 규칙이 된다</div>
+  <div class="kicker">배우고 느낀 점 1 · VR이라서 할 수 있었던 것</div>
+  <h2 class="thesis">몸으로 하는 동작이<br>그대로 <em>게임 규칙</em>이 된다</h2>
+  <p class="thesis-sub">키보드에서는 버튼 하나였던 것을, 몸의 높이와 거리와 각도로 판정했다</p>
+  <div class="rules">
+    <div class="r"><div class="v">숙인다</div><div class="t">눈높이 <b>20cm</b> 아래 → 숨음</div></div>
+    <div class="r"><div class="v">메뉴판을 든다</div><div class="t">얼굴 <b>30cm</b> 안 → 가림</div></div>
+    <div class="r"><div class="v">귀에 댄다</div><div class="t">휴대폰이 머리 <b>20cm</b> 안 → 통화</div></div>
+    <div class="r"><div class="v">벨을 친다</div><div class="t">손이 <b>8cm</b> 안 → 둘러대기</div></div>
+    <div class="r"><div class="v">기울인다</div><div class="t">주전자 <b>45°</b> → 반죽 붓기</div></div>
+    <div class="r"><div class="v">손목을 돌린다</div><div class="t">틀 <b>75°</b> → 뒤집기</div></div>
+  </div>
   <div class="page">14</div>
 </section>
 
